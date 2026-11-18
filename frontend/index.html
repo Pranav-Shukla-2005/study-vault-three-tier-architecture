@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Study Vault — Notes, PYQs & Syllabus for Every Student</title>
+<meta name="description" content="Centralized study material platform. Access notes, syllabus, previous year papers and assignments by university, course and semester." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css" />
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#" class="brand">
+      <span class="brand-mark"><i data-lucide="book-open"></i></span>
+      <span>Study<span class="text-gradient">Vault</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#universities">Universities</a>
+      <a href="#materials">Notes</a>
+      <a href="#materials">Syllabus</a>
+      <a href="#materials">PYQs</a>
+    </nav>
+   
+    <div class="nav-actions">
+     
+  <a href="/login.html">
+    <button class="btn ghost">
+      Login
+    </button>
+  </a>
+
+  <a href="/register.html">
+    <button class="btn primary">
+      Register
+    </button>
+  </a>
+
+  <button class="icon-btn mobile-only" id="menuToggle">
+    <i data-lucide="menu"></i>
+  </button>
+
+</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="container hero-inner">
+    <h1 class="hero-title">
+      Your Complete <span class="text-gradient">Study Vault</span><br/>
+      Notes, PYQs & Syllabus — All In One Place
+    </h1>
+    <p class="hero-sub">
+      Find study material curated by university, course, and semester.
+      Download notes, browse previous year papers, and ace your exams.
+    </p>
+
+    <form class="search-bar" onsubmit="event.preventDefault(); searchMaterials();">
+      <i data-lucide="search"></i>
+      <input id="searchInput" type="text" placeholder="Search subjects, notes, PYQs…" />
+      <button class="btn primary" type="submit">Search</button>
+    </form>
+
+    <div class="hero-cta">
+      <button class="btn primary lg" onclick="document.getElementById('universities').scrollIntoView({behavior:'smooth'})">
+        <i data-lucide="layers"></i> Browse Materials
+      </button>
+    </div>
+
+    <div class="stats" id="stats">
+      <div class="stat"><h3 data-count="0">0</h3><p>Materials</p></div>
+      <div class="stat"><h3 data-count="0">0</h3><p>Universities</p></div>
+      <div class="stat"><h3 data-count="0">0</h3><p>Courses</p></div>
+      <div class="stat"><h3 data-count="0">0</h3><p>Students Helped</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- UNIVERSITIES -->
+<section class="section" id="universities">
+  <div class="container">
+    <div class="section-head">
+      <h2>Pick Your <span class="text-gradient">University</span></h2>
+      <p>Browse curated material from top universities across India.</p>
+    </div>
+    <div class="grid universities" id="universitiesGrid"></div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section class="section alt">
+  <div class="container">
+    <div class="section-head">
+      <h2>Choose Your <span class="text-gradient">Course</span></h2>
+      <p>From engineering to management — we've got you covered.</p>
+    </div>
+    <div class="grid courses" id="coursesGrid"></div>
+
+    <div class="section-head" style="margin-top:48px">
+      <h2>Select <span class="text-gradient">Semester</span></h2>
+    </div>
+    <div class="semesters">
+      <button class="sem-pill" data-sem="1">1st</button>
+      <button class="sem-pill" data-sem="2">2nd</button>
+      <button class="sem-pill" data-sem="3">3rd</button>
+      <button class="sem-pill" data-sem="4">4th</button>
+      <button class="sem-pill" data-sem="5">5th</button>
+      <button class="sem-pill" data-sem="6">6th</button>
+      <button class="sem-pill" data-sem="7">7th</button>
+      <button class="sem-pill" data-sem="8">8th</button>
+    </div>
+  </div>
+</section>
+
+<!-- MATERIALS -->
+<section class="section" id="materials">
+  <div class="container">
+    <div class="section-head">
+      <h2>Latest <span class="text-gradient">Study Material</span></h2>
+      <p>Notes, previous year papers, syllabus and assignments.</p>
+    </div>
+    <div class="filters">
+      <button class="chip active" data-type="">All</button>
+      <button class="chip" data-type="notes">Notes</button>
+      <button class="chip" data-type="pyq">PYQs</button>
+      <button class="chip" data-type="syllabus">Syllabus</button>
+      <button class="chip" data-type="assignment">Assignments</button>
+    </div>
+    <div class="grid materials" id="materialsGrid"></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section alt">
+  <div class="container">
+    <div class="section-head">
+      <h2>Why <span class="text-gradient">Study Vault</span>?</h2>
+    </div>
+    <div class="grid features">
+      <div class="feature-card">
+        <span class="f-icon"><i data-lucide="cloud"></i></span>
+        <h3>Cloud Storage</h3><p>Access your notes from anywhere, anytime.</p>
+      </div>
+      <div class="feature-card">
+        <span class="f-icon"><i data-lucide="shield-check"></i></span>
+        <h3>Secure Access</h3><p>Encrypted and verified material from trusted contributors.</p>
+      </div>
+      <div class="feature-card">
+        <span class="f-icon"><i data-lucide="zap"></i></span>
+        <h3>Lightning Fast</h3><p>Optimized search & instant downloads.</p>
+      </div>
+      <div class="feature-card">
+        <span class="f-icon"><i data-lucide="users"></i></span>
+        <h3>Community Driven</h3><p>Built by students, for students.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container foot-grid">
+    <div>
+      <div class="brand"><span class="brand-mark"><i data-lucide="book-open"></i></span>
+        <span>Study<span class="text-gradient">Vault</span></span></div>
+      <p class="muted">Your centralized vault for academic excellence.</p>
+    </div>
+    <div><h4>Platform</h4><ul><li><a href="#universities">Universities</a></li><li><a href="#materials">Materials</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Contact</a></li><li><a href="#">Privacy</a></li></ul></div>
+    <div><h4>Connect</h4>
+      <div class="socials">
+        <a href="#"><i data-lucide="github"></i></a><a href="#"><i data-lucide="twitter"></i></a>
+        <a href="#"><i data-lucide="linkedin"></i></a><a href="#"><i data-lucide="mail"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="copy">© <span id="yr"></span> Study Vault. Crafted for students.</div>
+</footer>
+
+<script src="/js/app.js"></script>
+<script>
+  lucide.createIcons();
+</script>
+</body>
+</html>
+

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Dashboard - Study Vault</title>
+
+<link rel="stylesheet" href="/css/styles.css">
+<link rel="stylesheet" href="/css/dashboard.css">
+<link rel="stylesheet" href="/css/admin-dashboard.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-header">
+
+      <div class="logo">
+        <div class="logo-text">StudyVault Admin</div>
+      </div>
+
+      <button class="sidebar-toggle" id="sidebarToggle">
+        ☰
+      </button>
+
+    </div>
+
+    <!-- NAV -->
+    <div class="sidebar-nav">
+
+      <button class="nav-btn active"
+              data-view="dashboard"
+              onclick="setView('dashboard')">
+        📊 <span>Dashboard</span>
+      </button>
+
+      <button class="nav-btn"
+              data-view="universities"
+              onclick="setView('universities')">
+        🏫 <span>Universities</span>
+      </button>
+
+      <button class="nav-btn"
+              data-view="courses"
+              onclick="setView('courses')">
+        🎓 <span>Courses</span>
+      </button>
+
+      <button class="nav-btn"
+              data-view="materials"
+              onclick="setView('materials')">
+        📁 <span>Materials</span>
+      </button>
+
+      <button class="nav-btn"
+              data-view="users"
+              onclick="setView('users')">
+        👥 <span>Users</span>
+      </button>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="sidebar-footer">
+
+      <button class="nav-btn theme-btn" id="themeToggle">
+        🌙 <span>Dark Mode</span>
+      </button>
+
+      <button class="nav-btn logout-btn" onclick="logout()">
+        🚪 <span>Logout</span>
+      </button>
+
+    </div>
+
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+
+      <div class="topbar-left">
+
+        <div class="search-box">
+
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search admin data..."
+          >
+
+        </div>
+
+      </div>
+
+      <div class="topbar-right">
+
+        <div class="user-pill">
+
+          <div class="avatar">A</div>
+
+          <div class="user-info">
+            <div class="user-name">Admin</div>
+            <div class="user-role">Administrator</div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content" id="content"></div>
+
+  </main>
+
+</div>
+
+<script src="/js/admin-dashboard.js"></script>
+
+</body>
+</html>
