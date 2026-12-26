@@ -1,47 +1,24 @@
-# Created by venv; see https://docs.python.org/3/library/venv.html
-
-# Python virtual environments
+.env
+*.env
+!.env.example
 venv/
 .venv/
-env/
-
-# Python cache
 __pycache__/
 *.py[cod]
-*$py.class
-
-# Environment variables and secrets
-.env
-.env.*
-!.env.example
-
-# Logs
-*.log
-
-# IDE settings
-.idea/
-.vscode/
-
-# Testing and coverage
 .pytest_cache/
 .coverage
 htmlcov/
-
-# OS generated files
 .DS_Store
-Thumbs.db
-desktop.ini
+.idea/
+.vscode/
 
-# Database files and dumps
-*.sql.gz
-*.dump
-*.sqlite3
+# Backups & archives
+*.zip
+*.tar.gz
 
-# Temporary files
-*.tmp
-*.bak
+# Local PDF uploads (stored in private Amazon S3 in production)
+uploads/
 
-# Uploaded user files
-backend/uploads/*
-!backend/uploads/.gitkeep
-
+# Downloaded RDS TLS bundles / private keys
+*.pem
+*.key

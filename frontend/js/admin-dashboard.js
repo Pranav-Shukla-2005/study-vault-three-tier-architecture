@@ -121,7 +121,7 @@ async function checkAdmin() {
 
     if (!res.ok) {
 
-      window.location.href = "/login.html";
+      window.location.replace("/login.html");
 
       return;
     }
@@ -133,8 +133,7 @@ async function checkAdmin() {
       data.user.role !== "admin"
     ) {
 
-      window.location.href =
-        "/dashboard.html";
+      window.location.replace("/dashboard.html");
 
       return;
     }
@@ -1012,9 +1011,10 @@ async function addMaterial(e) {
 
   }
 
+  alert("Study material uploaded successfully!");
   e.target.reset();
 
-  loadMaterials();
+  await loadMaterials();
 
 }
 
@@ -1024,7 +1024,7 @@ async function deleteMaterial(id) {
     !confirm("Delete material?")
   ) return;
 
-  await fetch(
+  const res = await fetch(
     `/api/admin/materials/${id}`,
     {
       method: "DELETE",
@@ -1032,7 +1032,12 @@ async function deleteMaterial(id) {
     }
   );
 
-  loadMaterials();
+  const data = await safeJson(res);
+  if (!res.ok) {
+    return alert(data.error || "Unable to delete material");
+  }
+
+  await loadMaterials();
 
 }
 
@@ -1107,13 +1112,13 @@ async function loadUsers() {
 function logout() {
 
   fetch("/api/logout", {
+    method: "POST",
     credentials: "include"
   })
 
     .then(() => {
 
-      window.location.href =
-        "/login.html";
+      window.location.replace("/index.html");
 
     });
 
@@ -1124,5 +1129,11 @@ function logout() {
 ====================================================== */
 
 checkAdmin();
+
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) {
+    window.location.reload();
+  }
+});
 
 setView("dashboard");

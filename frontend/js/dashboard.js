@@ -101,7 +101,7 @@ async function loadUser() {
 
     if (!res.ok) {
 
-      window.location.href = "/login.html";
+      window.location.replace("/login.html");
 
       return;
     }
@@ -188,21 +188,39 @@ function setView(view) {
 async function loadHomeView() {
 
   let userName = "User";
+  let stats = { materials: 0, universities: 0, courses: 0 };
 
   try {
-    const res = await fetch("/api/me", {
-      credentials: "include"
-    });
+    const [userRes, statsRes] = await Promise.all([
+      fetch("/api/me", { credentials: "include" }),
+      fetch("/api/stats", { credentials: "include" })
+    ]);
 
-    const data = await res.json();
+    if (!userRes.ok) {
+      window.location.replace("/login.html");
+      return;
+    }
 
+    const data = await userRes.json();
     if (data.user && data.user.name) {
       userName = data.user.name;
     }
 
+    if (statsRes.ok) {
+      const statsData = await statsRes.json();
+      stats = {
+        materials: Number(statsData.materials) || 0,
+        universities: Number(statsData.universities) || 0,
+        courses: Number(statsData.courses) || 0
+      };
+    }
+
   } catch (err) {
-    console.error("Failed to load user", err);
+    console.error("Failed to load dashboard data", err);
   }
+
+  const countLabel = (count, singular, plural) =>
+    `${count} ${count === 1 ? singular : plural}`;
 
   content.innerHTML = `
 
@@ -220,18 +238,18 @@ async function loadHomeView() {
     <div class="stats-grid">
 
       <div class="stats-card">
-        <h2>120+</h2>
-        <p>Study Materials</p>
+        <h2>${stats.materials}</h2>
+        <p>${countLabel(stats.materials, "Study Material", "Study Materials")}</p>
       </div>
 
       <div class="stats-card">
-        <h2>15+</h2>
-        <p>Universities</p>
+        <h2>${stats.universities}</h2>
+        <p>${countLabel(stats.universities, "University", "Universities")}</p>
       </div>
 
       <div class="stats-card">
-        <h2>35+</h2>
-        <p>Courses</p>
+        <h2>${stats.courses}</h2>
+        <p>${countLabel(stats.courses, "Course", "Courses")}</p>
       </div>
 
     </div>
@@ -401,7 +419,11 @@ async function loadMaterialsView() {
   try {
 
     const res =
-      await fetch("/api/materials");
+      await fetch("/api/materials", { credentials: "include" });
+
+    if (!res.ok) {
+      throw new Error("Unable to load study materials");
+    }
 
     const data = await res.json();
 
@@ -975,13 +997,17 @@ function focusSearch() {
 
 function logout() {
 
-  fetch("/api/logout")
+  fetch("/api/logout", { method: "POST", credentials: "include" })
 
     .then(() => {
 
-      window.location.href =
-        "/login.html";
+      // Replace the dashboard entry so browser Back cannot restore the
+      // previous user's authenticated dashboard from history/bfcache.
+      window.location.replace("/index.html");
 
+    })
+    .catch(() => {
+      window.location.replace("/index.html");
     });
 
 }
@@ -991,5 +1017,13 @@ function logout() {
 ======================================================= */
 
 loadUser();
+
+// If this page is restored from the browser back/forward cache after logout,
+// immediately re-check the session instead of showing the previous user's DOM.
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) {
+    window.location.reload();
+  }
+});
 
 setView("home");
